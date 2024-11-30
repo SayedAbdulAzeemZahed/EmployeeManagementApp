@@ -1,0 +1,139 @@
+﻿<Window x:Class="EmployeeManagementApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:EmployeeManagementApp"
+        Title="Employee Management System" Height="600" Width="900"
+        Background="#F8F8F8">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Background="#3C8DBC" Height="50" Grid.Row="0">
+            <Grid>
+                <TextBlock Text="Employee Management System"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Foreground="White"
+                           FontSize="20"
+                           FontWeight="Bold"/>
+                <ComboBox x:Name="DataSourceComboBox" HorizontalAlignment="Right" VerticalAlignment="Center" Width="150" Margin="10,0,10,0" SelectionChanged="DataSourceComboBox_SelectionChanged">
+                    <ComboBoxItem Content="MariaDB" IsSelected="True"/>
+                    <ComboBoxItem Content="XML"/>
+                    <ComboBoxItem Content="JSON"/>
+                </ComboBox>
+            </Grid>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Row="1" Margin="0,10,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="6*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Employee Form -->
+            <Border Grid.Column="0" Margin="5" Padding="10" Background="White" CornerRadius="8" BorderBrush="#D1D1D1" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Employee Details" FontSize="16" FontWeight="Bold" Margin="0,0,0,10" Foreground="#3C8DBC"/>
+
+                    <!-- Mode Selection -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10">
+                        <RadioButton x:Name="ReadModeRadioButton" Content="Read Mode"  Checked="ModeRadioButton_Checked" Margin="0,0,10,0"/>
+                        <RadioButton x:Name="WriteModeRadioButton" Content="Write Mode" IsChecked="True" Checked="ModeRadioButton_Checked"/>
+                    </StackPanel>
+
+                    <!-- Last Name -->
+                    <TextBlock Text="Last Name" FontWeight="SemiBold" Margin="0,5"/>
+                    <TextBox x:Name="TxtLastName"
+                             Margin="0,2"
+                             Height="30"
+                             Text="{Binding CurrentEmployee.LastName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                             LostFocus="ActivateValidation" />
+
+                    <!-- First Name -->
+                    <TextBlock Text="First Name" FontWeight="SemiBold" Margin="0,5"/>
+                    <TextBox x:Name="TxtFirstName"
+                             Margin="0,2"
+                             Height="30"
+                             Text="{Binding CurrentEmployee.FirstName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                             LostFocus="ActivateValidation" />
+
+                    <!-- Date of Birth -->
+                    <TextBlock Text="Date of Birth" FontWeight="SemiBold" Margin="0,5"/>
+                    <DatePicker x:Name="DateOfBirthPicker"
+                                Margin="0,2"
+                                Height="30"
+                                SelectedDate="{Binding CurrentEmployee.DateOfBirth, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                    <!-- Gender -->
+                    <TextBlock Text="Gender" FontWeight="SemiBold" Margin="0,5"/>
+                    <ComboBox x:Name="GenderComboBox" Margin="0,2" Height="30" 
+                              SelectedValue="{Binding CurrentEmployee.Gender, UpdateSourceTrigger=PropertyChanged}">
+                        <ComboBoxItem Content="m"/>
+                        <ComboBoxItem Content="f"/>
+                        <ComboBoxItem Content="d"/>
+                    </ComboBox>
+
+                    <!-- Department -->
+                    <TextBlock Text="Department" FontWeight="SemiBold" Margin="0,5"/>
+                    <ComboBox x:Name="DepartmentComboBox" Margin="0,2" Height="30" 
+                              SelectedValue="{Binding CurrentEmployee.Department, UpdateSourceTrigger=PropertyChanged}">
+                        <ComboBoxItem Content="GB1"/>
+                        <ComboBoxItem Content="GB2"/>
+                        <ComboBoxItem Content="GB3"/>
+                        <ComboBoxItem Content="GB4"/>
+                        <ComboBoxItem Content="GB5"/>
+                        <ComboBoxItem Content="GB6"/>
+                        <ComboBoxItem Content="StB"/>
+                        <ComboBoxItem Content="D"/>
+                    </ComboBox>
+
+                    <!-- Buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+                        <Button x:Name="BtnSave" Background="{StaticResource PrimaryColor}" Content="Save" Click="BtnSave_Click" Width="80" Margin="5"/>
+                        <Button x:Name="BtnDelete" Background="{StaticResource SecondaryColor}" Content="Delete" Click="BtnDelete_Click" Width="80" Margin="5"/>
+                        <Button x:Name="BtnClearForm" Content="Clear" Click="BtnClearForm_Click" Width="80" Margin="5"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Employee Data Grid with Search -->
+            <StackPanel Grid.Column="1" Margin="5">
+                <StackPanel Orientation="Horizontal" Margin="0, 0, 0, 10">
+                    <TextBox x:Name="SearchTextBox" Width="200" Height="30" Margin="0,0,10,0"
+                             VerticalAlignment="Center" TextChanged="SearchTextBox_TextChanged" 
+                             ToolTip="Enter ID, Last Name, or First Name to filter employees"/>
+                    <Button x:Name="SearchButton" Content="Search" Width="100" Height="30"
+                            Background="{StaticResource PrimaryColor}" Foreground="White"
+                            Click="SearchButton_Click"/>
+                    <Button x:Name="ClearSearchButton" Content="Clear" Width="100" Height="30"
+                            Click="ClearSearchButton_Click"/>
+                </StackPanel>
+                <Border Background="White" CornerRadius="8" BorderBrush="#D1D1D1" BorderThickness="1">
+                    <DataGrid x:Name="EmployeeDataGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                              IsReadOnly="True" Margin="0" SelectionChanged="EmployeeDataGrid_SelectionChanged"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Auto"
+                              AlternatingRowBackground="#F2F2F2"
+                              BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="EmployeeID" Binding="{Binding EmployeeID}" Width="*"/>
+                            <DataGridTextColumn Header="Last Name" Binding="{Binding LastName}" Width="*"/>
+                            <DataGridTextColumn Header="First Name" Binding="{Binding FirstName}" Width="*"/>
+                            <DataGridTextColumn Header="Date of Birth" Binding="{Binding DateOfBirth, StringFormat=\{0:yyyy-MM-dd\}}" Width="*"/>
+                            <DataGridTextColumn Header="Gender" Binding="{Binding Gender}" Width="*"/>
+                            <DataGridTextColumn Header="Department" Binding="{Binding Department}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </StackPanel>
+        </Grid>
+        <Border Grid.Row="2" x:Name="StatusBorder" Background="#f5f5f5" Height="40" VerticalAlignment="Bottom">
+            <TextBlock x:Name="StatusMessage" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="14" Foreground="Gray" FontWeight="Bold"/>
+        </Border>
+    </Grid>
+</Window>

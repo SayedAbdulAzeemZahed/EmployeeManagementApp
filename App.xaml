@@ -1,0 +1,80 @@
+﻿<Application x:Class="EmployeeManagementApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+
+        <!-- Custom Colors -->
+        <SolidColorBrush x:Key="PrimaryColor" Color="#3C8DBC"/>
+        <SolidColorBrush x:Key="SecondaryColor" Color="#FF5722"/>
+        <SolidColorBrush x:Key="BackgroundGray" Color="#F5F5F5"/>
+
+        <!-- Validation Style for TextBox -->
+        <Style TargetType="TextBox">
+            <Setter Property="Validation.ErrorTemplate">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <DockPanel>
+                            <Border BorderBrush="Red" BorderThickness="1" Margin="0,0,0,5">
+                                <AdornedElementPlaceholder/>
+                            </Border>
+                            <TextBlock Foreground="Red" FontSize="12" Margin="5,0,0,0" TextWrapping="Wrap">
+                                <TextBlock.Text>
+                                    {Binding [0].ErrorContent}
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="True">
+                    <Setter Property="Background" Value="#FFF8E6E6"/>
+                    <Setter Property="BorderBrush" Value="Red"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Validation Style for DatePicker -->
+        <Style TargetType="DatePicker">
+            <Setter Property="Validation.ErrorTemplate">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <DockPanel>
+                            <Border BorderBrush="Red" BorderThickness="1" Margin="0,0,0,5">
+                                <AdornedElementPlaceholder/>
+                            </Border>
+                            <TextBlock Foreground="Red" FontSize="12" Margin="5,0,0,0" TextWrapping="Wrap">
+                                <TextBlock.Text>
+                                    {Binding [0].ErrorContent}
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="True">
+                    <Setter Property="Background" Value="#FFF8E6E6"/>
+                    <Setter Property="BorderBrush" Value="Red"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Button Style -->
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- Drop Shadow Effect -->
+        <DropShadowEffect x:Key="ShadowEffect" BlurRadius="10" ShadowDepth="3" Color="Black" Opacity="0.3"/>
+    </Application.Resources>
+</Application>
