@@ -858,19 +858,39 @@ namespace EmployeeManagementApp
                 return;
             }
 
-            if ( selectedDataSource == "MariaDB" && EmployeeDataGrid.SelectedItem is DataRowView selectedRow )
+            if ( selectedDataSource == "MariaDB" && EmployeeDataGrid.SelectedItem is Employee selctedEmployee )
             {
-                // Populate form fields with selected employee data from MariaDB
-                TxtLastName.Text = selectedRow["LastName"].ToString();
-                TxtFirstName.Text = selectedRow["FirstName"].ToString();
-                DateOfBirthPicker.SelectedDate = DateTime.TryParse(selectedRow["DateOfBirth"].ToString() , out var dob) ? dob : null;
+                CurrentEmployee.EmployeeID = selctedEmployee.EmployeeID; // Ensure EmployeeID is set
+                CurrentEmployee.LastName = selctedEmployee.LastName;
+                CurrentEmployee.FirstName = selctedEmployee.FirstName;
+                CurrentEmployee.DateOfBirth = selctedEmployee.DateOfBirth;
+                CurrentEmployee.Gender = selctedEmployee.Gender;
+                CurrentEmployee.Department = selctedEmployee.Department;
+
+                // Update UI fields
+                TxtLastName.Text = selctedEmployee.LastName;
+                TxtFirstName.Text = selctedEmployee.FirstName;
+                DateOfBirthPicker.SelectedDate = selctedEmployee.DateOfBirth;
 
                 // Match the selected Gender and Department
                 GenderComboBox.SelectedItem = GenderComboBox.Items.Cast<ComboBoxItem>()
-                                             .FirstOrDefault(item => item.Content.ToString() == selectedRow["Gender"].ToString());
+                                                 .FirstOrDefault(item => item.Content.ToString() == selctedEmployee.Gender);
                 DepartmentComboBox.SelectedItem = DepartmentComboBox.Items.Cast<ComboBoxItem>()
-                                             .FirstOrDefault(item => item.Content.ToString() == selectedRow["Department"].ToString());
+                                                 .FirstOrDefault(item => item.Content.ToString() == selctedEmployee.Department);
             }
+            //if ( selectedDataSource == "MariaDB" && EmployeeDataGrid.SelectedItem is DataRowView selectedRow )
+            //{
+            //    // Populate form fields with selected employee data from MariaDB
+            //    TxtLastName.Text = selectedRow["LastName"].ToString();
+            //    TxtFirstName.Text = selectedRow["FirstName"].ToString();
+            //    DateOfBirthPicker.SelectedDate = DateTime.TryParse(selectedRow["DateOfBirth"].ToString() , out var dob) ? dob : null;
+
+            //    // Match the selected Gender and Department
+            //    GenderComboBox.SelectedItem = GenderComboBox.Items.Cast<ComboBoxItem>()
+            //                                 .FirstOrDefault(item => item.Content.ToString() == selectedRow["Gender"].ToString());
+            //    DepartmentComboBox.SelectedItem = DepartmentComboBox.Items.Cast<ComboBoxItem>()
+            //                                 .FirstOrDefault(item => item.Content.ToString() == selectedRow["Department"].ToString());
+            //}
             else if ( selectedDataSource == "XML" )
             {
                 if ( EmployeeDataGrid.SelectedItem is Employee selectedEmployee )
