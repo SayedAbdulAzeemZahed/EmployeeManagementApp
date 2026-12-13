@@ -26,7 +26,8 @@ namespace EmployeeManagementApp
             }
 
             // Simulated or real authentication logic
-            if ( username == "appuser" && password == "securepassword" )
+            // NOTE: Placeholder credentials only. Supply real credentials via configuration before running.
+            if ( username == "demo_user" && password == "demo_password" )
             //if ( ValidateCredentials(username , password) )
             {
                 Username = username;

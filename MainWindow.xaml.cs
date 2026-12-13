@@ -16,7 +16,8 @@ namespace EmployeeManagementApp
     public partial class MainWindow : Window
     {
         // Connection string to the MariaDB
-        private readonly string connectionString = "Server=188.245.48.193;Port=3306;Database=EmployeeDB;Uid=appuser;Pwd=securepassword;CharSet=utf8mb4;Connection Timeout=60;";
+        // NOTE: Placeholder values only. Supply real connection details via configuration before running.
+        private readonly string connectionString = "Server=localhost;Port=3306;Database=EmployeeDB;Uid=demo_user;Pwd=demo_password;CharSet=utf8mb4;Connection Timeout=60;";
         private string selectedDataSource = "MariaDB"; 
         public Employee CurrentEmployee { get; set; } = new Employee();
         private bool IsValidationActive { get; set; } = false;
